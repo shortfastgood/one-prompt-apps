@@ -1,7 +1,12 @@
 ---
-description: Self-contained browser reproduction of the Python Pac-Man game
-agent: agent
+type: Prompt Plan
+title: Pac-Man generation prompt
+description: Plan that generates the Pac-Man browser application for any AI model, covering deliverables, board and maze rules, controls, ghosts, collisions, and drawing.
+generated:
+  by: "human:daniele-denti"
+  at: "2026-10-08T00:00:00Z"
 ---
+# Pac-Man generation prompt
 
 Build a complete, playable browser game titled **Pac-Man** using the specification below. It describes a particular simple Python/Pygame game, including its quirks, except that the player moves continuously after an arrow press and the random maze must be connected as specified below; do not substitute the rules, maze, pacing, or artwork of the commercial arcade game. All necessary information is here. Do not look up references, read the original Python program, fetch assets, or use external services.
 
@@ -117,10 +122,10 @@ Render in this order: black background, maze, player, ghosts in list order, scor
 
 ## Verification handoff and delivery
 
-Defer verification to a separate session using a different model from the one that implemented the game. Do not generate or run the verification suite or perform browser verification in the implementation session. The dedicated `prompts/pacman.verification.prompt.md` supersedes the former in-session verification checklist.
+Defer verification to a separate session using a different model from the one that implemented the game. Do not generate or run the verification suite or perform browser verification in the implementation session. The dedicated verification prompt in this bundle supersedes the former in-session verification checklist.
 
 Deliver the implemented `index.html` and brief instructions to open it and use arrows, Space after an ending, and Escape. State clearly that verification is pending; do not claim the implementation has passed tests.
 
-In the final response, instruct the caller to start a new session, select a different model, and execute `prompts/pacman.verification.prompt.md` against the delivered HTML. Include the exact path to the delivered HTML and a link or path to the verification prompt so the caller can provide both to that session. The verification session should generate or update the test suite, run it, correct any errors, and report the results and any skipped or unavailable checks.
+In the final response, instruct the caller to start a new session, select a different model, and execute the verification prompt from this bundle against the delivered HTML. Include the exact path to the delivered HTML and a link or path to the verification prompt so the caller can provide both to that session. The verification session should generate or update the test suite, run it, correct any errors, and report the results and any skipped or unavailable checks.
 
 Do not require the user to supply assets, references, or missing gameplay decisions.

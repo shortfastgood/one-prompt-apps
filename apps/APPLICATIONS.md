@@ -6,11 +6,11 @@
   - [Prompt](../docs/products/flight-combat/application.md#prompt)
   - [Preview](../docs/products/flight-combat/application.md#preview)
   - [Comments](./flight-combat/COMMENTS.md)
-- [Pac-Man](./pac-man/PAC-MAN-APPLICATION.md)
-  - [Approach](./pac-man/PAC-MAN-APPLICATION.md#approach)
-  - [Prompt](./pac-man/PAC-MAN-APPLICATION.md#prompt)
-  - [Preview](./pac-man/PAC-MAN-APPLICATION.md#preview)
-  - [Comments](./tetris/COMMENTS.md)
+- [Pac-Man](../docs/products/pac-man/application.md)
+  - [Approach](../docs/products/pac-man/application.md#approach)
+  - [Prompt](../docs/products/pac-man/application.md#prompt)
+  - [Preview](../docs/products/pac-man/application.md#preview)
+  - [Comments](./pac-man/COMMENTS.md)
 - [Tetris](../docs/products/tetris/application.md)
   - [Approach](../docs/products/tetris/application.md#approach)
   - [Prompt](../docs/products/tetris/application.md#prompt)
@@ -25,6 +25,7 @@
 
 | Date | Description | Author |
 |---|---|---|
+| 18 December 2026 | Pac-Man documentation and prompts moved to the wiki at `docs/products/pac-man/`. | Daniele Denti |
 | 17 December 2026 | Flight Combat documentation moved to the wiki at `docs/products/flight-combat/application.md`. | Daniele Denti |
 | 17 December 2026 | Tetris documentation moved to the wiki at `docs/products/tetris/application.md`. | Daniele Denti |
 | 5 October 2026 | Pac Man application reference implementation | Daniele Denti |

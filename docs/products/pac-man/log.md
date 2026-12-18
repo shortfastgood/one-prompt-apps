@@ -1,0 +1,5 @@
+# Product Update Log
+
+## 2026-12-18
+* **Import**: Moved the Pac-Man application documentation from `apps/pac-man/PAC-MAN-APPLICATION.md` into the bundle as [Pac-Man application](application.md), with the preview screenshot under `assets/` and each version's `README.md` under its `by-*` directory (documentation only; the implementation code remains under `apps/pac-man/`).
+* **Import**: Moved the generation and verification prompts from `prompts/pacman.generation.md` and `prompts/pacman.verification.md` into the bundle as [Pac-Man generation prompt](generation-prompt.md) and [Pac-Man verification prompt](verification-prompt.md), and rewrote their cross-references from repository paths to bundle links. The original files under `prompts/` were deleted; `apps/pac-man/by-codex-gpt-6/verification/PATHS.md` still mentions the old verification prompt path.

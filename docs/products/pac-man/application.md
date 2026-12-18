@@ -1,3 +1,11 @@
+---
+type: Product Documentation
+title: Pac-Man application
+description: Application documentation for the Pac-Man reimplementation, covering the approach, links to the generation and verification prompts, version documentation, and document history.
+generated:
+  by: "human:daniele-denti"
+  at: "2026-10-11T00:00:00Z"
+---
 # PAC-MAN
 
 The Pac-Man application is a reimplementation of the famous vintage game.
@@ -8,17 +16,17 @@ Here the idea is to start from an existing implementation in Python and to ask t
 
 ## Prompt
 
-The detailed prompts are [generation](../../prompts/pacman.generation.md) and [verification](../../prompts/pacman.verification.md)
+The detailed prompts are the [generation](generation-prompt.md) plan, which generates the application for any AI model, and the [verification](verification-prompt.md) plan, which verifies the correctness of the application.
 
 ## Preview
 
-<img src="./by-codex-gpt-6/screenshot.png" width=640>
+<img src="/assets/screenshot.png" width=640>
 
 ### Documentation
 
-- [Codex version documentation](./by-codex-gpt-6/README.md)
-- [Qwen 3.8 version documentation](./by-qwen3.8-27b-4bit/README.md) 
-- [Qwen 3.8 flash next version documentation](./qwen3.8-flash-next-4bit/README.md)
+- [Codex version documentation](/by-codex-gpt-6/README.md)
+- [Qwen 3.8 version documentation](/by-qwen3.8-27b-4bit/README.md) 
+- [Qwen 3.8 flash next version documentation](/qwen3.8-flash-next-4bit/README.md)
 
 ## Document History
 | Date | Author | Description | 

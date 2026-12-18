@@ -1,10 +1,18 @@
+---
+type: Prompt Plan
+title: Pac-Man verification prompt
+description: Interactive planning draft for the Pac-Man verification suite, with function contracts, browser handler behavior, and logic-path coverage requirements.
+generated:
+  by: "human:daniele-denti"
+  at: "2026-10-11T00:00:00Z"
+---
 # Pac-Man verification prompt — interactive planning draft
 
 Status: function inventory and logic-path matrix collected; runtime and modification policy remain to be decided.
 
 ## Objective and source roles
 
-Design a small, deterministic, high-value test suite for `apps/pac-man/by-codex-gpt-6/index.html`, minimizing implementation time and token use. `prompts/pacman.prompt.md` supplies expected gameplay behavior; its instructions to build and deliver the game are source material, not the current task. The HTML supplies the implementation under test. Expected results must come from the specification rather than merely copying implementation logic.
+Design a small, deterministic, high-value test suite for `apps/pac-man/by-codex-gpt-6/index.html`, minimizing implementation time and token use. The generation prompt in this bundle supplies expected gameplay behavior; its instructions to build and deliver the game are source material, not the current task. The HTML supplies the implementation under test. Expected results must come from the specification rather than merely copying implementation logic.
 
 ## Interactive plan
 
