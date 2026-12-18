@@ -1,20 +1,20 @@
 # Applications
 
 ## Table of Contents
-- [Flight Combat](./flight-combat/FLIGHT-COMBAT-APPLICATION.md)
-  - [Approach](./flight-combat/FLIGHT-COMBAT-APPLICATION.md#approach)
-  - [Prompt](./flight-combat/FLIGHT-COMBAT-APPLICATION.md#prompt)
-  - [Preview](./flight-combat/FLIGHT-COMBAT-APPLICATION.md#preview)
+- [Flight Combat](../docs/products/flight-combat/application.md)
+  - [Approach](../docs/products/flight-combat/application.md#approach)
+  - [Prompt](../docs/products/flight-combat/application.md#prompt)
+  - [Preview](../docs/products/flight-combat/application.md#preview)
   - [Comments](./flight-combat/COMMENTS.md)
 - [Pac-Man](./pac-man/PAC-MAN-APPLICATION.md)
   - [Approach](./pac-man/PAC-MAN-APPLICATION.md#approach)
   - [Prompt](./pac-man/PAC-MAN-APPLICATION.md#prompt)
   - [Preview](./pac-man/PAC-MAN-APPLICATION.md#preview)
   - [Comments](./tetris/COMMENTS.md)
-- [Tetris](./tetris/TETRIS-APPLICATION.md)
-  - [Approach](./tetris/TETRIS-APPLICATION.md#approach)
-  - [Prompt](./tetris/TETRIS-APPLICATION.md#prompt)
-  - [Preview](./tetris/TETRIS-APPLICATION.md#preview)
+- [Tetris](../docs/products/tetris/application.md)
+  - [Approach](../docs/products/tetris/application.md#approach)
+  - [Prompt](../docs/products/tetris/application.md#prompt)
+  - [Preview](../docs/products/tetris/application.md#preview)
   - [Comments](./tetris/COMMENTS.md)
 - [Tower Defense](./tower-defense/TOWER-DEFENSE-APPLICATION.md)
   - [Prompt](./tower-defense/TOWER-DEFENSE-APPLICATION.md#prompt)
@@ -25,6 +25,8 @@
 
 | Date | Description | Author |
 |---|---|---|
+| 17 December 2026 | Flight Combat documentation moved to the wiki at `docs/products/flight-combat/application.md`. | Daniele Denti |
+| 17 December 2026 | Tetris documentation moved to the wiki at `docs/products/tetris/application.md`. | Daniele Denti |
 | 5 October 2026 | Pac Man application reference implementation | Daniele Denti |
 | 30 September 2026 | Flight Combat and Tower Defense moved to dedicated files | Daniele Denti |
 | 24 September 2026 | Added Tetris development with local LLM (Qwen 3.8 flash next) | Daniele Denti |
