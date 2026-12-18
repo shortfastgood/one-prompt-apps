@@ -1,6 +1,6 @@
 # PATHS — qwen3.8-flash-next-4bit verification suite
 
-Every `Q` path ID in the [verification plan](../plan/pacman.verification.plan.md) maps below to the
+Every `Q` path ID in the verification prompt (https://github.com/shortfastgood/one-prompt-apps/blob/main/docs/products/pac-man/verification-prompt.md) maps below to the
 exact test title(s) that cover it. The `Q` prefix avoids colliding with the reference suite's
 `U/M/P/G/D/E/F` IDs.
 

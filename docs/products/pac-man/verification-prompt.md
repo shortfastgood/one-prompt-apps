@@ -223,3 +223,11 @@ Each test must identify the path IDs it covers, arrange explicit state, execute 
 - Direction identity in `steer` is an implementation dependency, not a new gameplay requirement.
 - Random maze tests should use controlled random sequences or seeds and structural invariants. A finite sample cannot prove probabilities; avoid flaky frequency thresholds.
 - Canvas call assertions verify drawing commands; actual browser rendering, offline loading, and event integration require separate browser checks if available.
+
+## Regeneration policy: generate the suite, do not copy it
+
+This section was added after a model progressively regenerating the application copied large parts of the reference verification suite instead of generating its own version from scratch. The project tests the model, not incremental development, so a model asked to regenerate the application must also generate its own verification suite.
+
+- Never copy any file from a reference implementation or from a previously generated suite. Reuse only concepts, such as the VM harness technique, coverage flags, seedable RNG, and event dispatch, and adapt them to the target application.
+- A new model may limit itself to the layout and the structures of the reference implementation, if one is available. Function names, path IDs, and file contents differ per application; the reference suite's names do not transfer.
+- Map the specification's intent onto the target application's actual functions before writing tests, and record that mapping in the plan for the target application.

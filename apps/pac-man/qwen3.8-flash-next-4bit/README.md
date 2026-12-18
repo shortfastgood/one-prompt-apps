@@ -36,7 +36,7 @@ Holding an arrow does not repeat movement. Release and press again to move anoth
 ## Source
 
 - `index.html`: page layout, styling, maze generation and connectivity, keyboard input, game rules, animation, and Canvas rendering.
-- [`plan/pacman.verification.plan.md`](plan/pacman.verification.plan.md): plan for generating the verification suite.
+- The [verification prompt](https://github.com/shortfastgood/one-prompt-apps/blob/main/docs/products/pac-man/verification-prompt.md): plan for generating the verification suite.
 - [`verification/`](verification/): the generated verification suite. `harness.cjs` extracts the inline script and runs it in a VM; `run.cjs` runs the tests with 100% line/branch/function coverage enforced on the extracted script. See [`verification/PATHS.md`](verification/PATHS.md) for the ID-to-test mapping.
 
 The game has no persistent data or backend. Reloading starts a new game.
