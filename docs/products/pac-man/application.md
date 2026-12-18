@@ -20,7 +20,7 @@ The detailed prompts are the [generation](generation-prompt.md) plan, which gene
 
 ## Preview
 
-<img src="/assets/screenshot.png" width=640>
+<img src="./assets/screenshot.png" width=640>
 
 ### Documentation
 

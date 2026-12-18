@@ -75,7 +75,7 @@ This game serves as the reference implementation. Ideally, I would write the ref
 
 ### Preview
 
-<img src="/assets/screenshot.png" width=960>
+<img src="./assets/screenshot.png" width=960>
 
 ### Documentation
 

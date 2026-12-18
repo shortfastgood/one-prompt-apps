@@ -39,7 +39,7 @@ This application is available in seven versions:
 
 ### Preview
 
-<img src="/assets/screenshot.png" width=360>
+<img src="./assets/screenshot.png" width=360>
 
 #### Documentation
 
