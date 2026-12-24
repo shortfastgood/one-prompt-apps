@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tetris — Qwen 4</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="layout">
+    <aside class="panel side">
+      <section>
+        <h2>Hold</h2>
+        <canvas id="hold" width="96" height="64"></canvas>
+      </section>
+      <section>
+        <h2>Stats</h2>
+        <dl class="stats">
+          <dt>Score</dt><dd id="score">0</dd>
+          <dt>Level</dt><dd id="level">1</dd>
+          <dt>Lines</dt><dd id="lines">0</dd>
+        </dl>
+      </section>
+      <div class="buttons">
+        <button id="pause-btn" type="button">Pause</button>
+        <button id="restart-btn" type="button">Restart</button>
+      </div>
+    </aside>
+
+    <div class="board-wrap">
+      <canvas id="board" width="300" height="600" aria-label="Tetris playfield"></canvas>
+      <div id="overlay" class="overlay">
+        <h1 id="overlay-title">Tetris</h1>
+        <p id="overlay-text">Press Enter or Start to play.</p>
+      </div>
+    </div>
+
+    <aside class="panel side">
+      <section>
+        <h2>Next</h2>
+        <canvas id="next-0" width="96" height="64"></canvas>
+        <canvas id="next-1" width="96" height="64"></canvas>
+        <canvas id="next-2" width="96" height="64"></canvas>
+      </section>
+      <section class="keys">
+        <h2>Controls</h2>
+        <p>← → move · ↓ soft drop</p>
+        <p>↑ / X rotate · Z rotate back</p>
+        <p>Space hard drop · C hold</p>
+        <p>P / Escape pause · Enter start</p>
+      </section>
+    </aside>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
