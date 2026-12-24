@@ -1,6 +1,7 @@
 # Product Update Log
 
 ## 2026-12-24
+* **Add**: Added a testing note to the [generation prompt](generation-prompt.md): the application is a browser application, so check Playwright availability first and prefer it over a large suite of headless Node or Bun tests.
 * **Reference**: Added the [GPT-6 Astra Max documentation](by-codex-GPT6-astra-max/README.md) and preview image to the Tetris bundle. Updated the [application documentation](application.md) and [generation prompt](generation-prompt.md) to identify GPT-6 Astra Max as the reference implementation since December 2026; the implementation code remains under `apps/tetris/by-codex-GPT6-astra-max/`.
 * **Extract**: Moved the inline generation prompt from the [Tetris application](application.md) into the new [Tetris generation prompt](generation-prompt.md) concept and added a condition: the then-current GPT-5.3 Codex reference implementation may be used only for layout and code organization; the model must generate its own code and tests.
 
