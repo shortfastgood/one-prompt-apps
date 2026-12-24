@@ -16,15 +16,16 @@
   - [Prompt](../docs/products/tetris/application.md#prompt)
   - [Preview](../docs/products/tetris/application.md#preview)
   - [Comments](./tetris/COMMENTS.md)
-- [Tower Defense](./tower-defense/TOWER-DEFENSE-APPLICATION.md)
-  - [Prompt](./tower-defense/TOWER-DEFENSE-APPLICATION.md#prompt)
-  - [Preview](./tower-defense/TOWER-DEFENSE-APPLICATION.md#preview)
+- [Tower Defense](../docs/products/tower-defense/application.md)
+  - [Prompt](../docs/products/tower-defense/application.md#prompt)
+  - [Preview](../docs/products/tower-defense/application.md#preview)
   - [Comments](./tower-defense/COMMENTS.md)
 
 ## Document History
 
 | Date | Description | Author |
 |---|---|---|
+| 18 December 2026 | Tower Defense documentation moved to the wiki at `docs/products/tower-defense/application.md`. | Daniele Denti |
 | 18 December 2026 | Pac-Man documentation and prompts moved to the wiki at `docs/products/pac-man/`. | Daniele Denti |
 | 17 December 2026 | Flight Combat documentation moved to the wiki at `docs/products/flight-combat/application.md`. | Daniele Denti |
 | 17 December 2026 | Tetris documentation moved to the wiki at `docs/products/tetris/application.md`. | Daniele Denti |

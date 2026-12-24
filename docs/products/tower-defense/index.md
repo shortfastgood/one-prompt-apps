@@ -5,4 +5,4 @@ description: Knowledge for the Tower Defense application, a browser-based MVP wh
 ---
 # Tower Defense
 
-Knowledge for the Tower Defense application. No concepts have been added yet.
+- [Tower Defense application](application.md) - Application documentation: generation prompt, presented versions, and credits.

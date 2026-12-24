@@ -1,0 +1,4 @@
+# Product Update Log
+
+## 2026-12-18
+* **Import**: Moved the Tower Defense application documentation from `apps/tower-defense/TOWER-DEFENSE-APPLICATION.md` into the bundle as [Tower Defense application](application.md), including its preview screenshot under `assets/` and each version's `README.md` and screenshot under its `by-*` directory (documentation only; the implementation code remains under `apps/tower-defense/`). The old file remains as a deprecated stub pointing here. The documentation lists three versions (Codex, Gemini, Sonnet) and links to the Codex and Gemini READMEs through stale `./tower-defense/...` paths that were rewritten to bundle-root paths; a fourth version, `by-qwen3.8-flash-next`, exists in the repository with its own README and is included in this bundle but is not mentioned in the documentation. The [Gemini](by-gemini/README.md) README links to `implementation_plan.md` and `task.md` that are not part of the bundle.
