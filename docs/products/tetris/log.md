@@ -1,7 +1,8 @@
 # Product Update Log
 
 ## 2026-12-24
-* **Extract**: Moved the inline generation prompt from the [Tetris application](application.md) into the new [Tetris generation prompt](generation-prompt.md) concept and added a condition: the reference implementation (currently the GPT-5.3-codex one) may be used only for layout and code organization; the model must generate its own code and tests.
+* **Reference**: Added the [GPT-6 Astra Max documentation](by-codex-GPT6-astra-max/README.md) and preview image to the Tetris bundle. Updated the [application documentation](application.md) and [generation prompt](generation-prompt.md) to identify GPT-6 Astra Max as the reference implementation since December 2026; the implementation code remains under `apps/tetris/by-codex-GPT6-astra-max/`.
+* **Extract**: Moved the inline generation prompt from the [Tetris application](application.md) into the new [Tetris generation prompt](generation-prompt.md) concept and added a condition: the then-current GPT-5.3 Codex reference implementation may be used only for layout and code organization; the model must generate its own code and tests.
 
 ## 2026-12-17
 * **Prune**: Limited the imported `by-*` version folders to their `README.md` and `screenshot.png`; the implementation code remains under `apps/tetris/` and is no longer duplicated in the bundle. The [Gemma 4](by-gemini/README.md) and [Qwen3-Coder](by-qwen3-coder/README.md) READMEs link to `implementation_plan.md` and `task.md` that are not part of the bundle.

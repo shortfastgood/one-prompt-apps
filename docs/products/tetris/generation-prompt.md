@@ -18,6 +18,6 @@ sources:
 
 ## Use of the reference implementation
 
-The reference implementation (currently the GPT-5.3-codex one[^tetris-application-doc]) may be used, but only as a reference for layout and code organization. The model must generate its own code and tests; copying the reference implementation or its tests is not allowed.
+The GPT-6 Astra Max implementation generated with Codex has been the reference implementation since December 2026.[^tetris-application-doc] It may be used only as a reference for layout and code organization. The model must generate its own code and tests; copying the reference implementation or its tests is not allowed.
 
 [^tetris-application-doc]: Tetris application documentation, [./application.md](./application.md).
