@@ -6,3 +6,4 @@ description: Knowledge for the Tetris application, an MVP implementation of the 
 # Tetris
 
 - [Tetris application](application.md) - Application documentation: approach, generation prompt, version catalogue, and development history.
+- [Tetris generation prompt](generation-prompt.md) - Prompt plan that generates the Tetris application for any AI model, including the limited use of the reference implementation.

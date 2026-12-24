@@ -23,7 +23,7 @@ Initially it was used to demonstrate the capabilities of artificial intelligence
 
 ### Prompt
 
-"*Build a complete Tetris game with standard rules: a 10x20 playfield, seven tetromino types, line clearing mechanics, and increasing difficulty. Include controls for moving, rotating, soft/hard dropping pieces, and holding a piece. Implement scoring based on lines cleared and levels that increase fall speed. Ensure the game ends when the stack reaches the top. Provide a clean UI with on-screen stats (score, level) and options to pause/restart. Keep the code clean and modular and ship a playable, balanced MVP.*"
+The detailed prompt is the [generation](generation-prompt.md) plan, which generates the application for any AI model and allows the reference implementation only as a reference for layout and code organization.
 
 ### Generation History
 
