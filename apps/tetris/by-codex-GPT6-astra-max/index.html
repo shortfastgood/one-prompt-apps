@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111619">
+  <meta name="description" content="A focused, colorful Tetris game. Stack, clear, and find your flow.">
+  <title>Tetris — Astra Arcade</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23c4ee87' d='M11 1h10v10H11zM0 12h10v10H0zM11 12h10v10H11zM22 12h10v10H22z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Astra Arcade home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        ASTRA<span class="brand-divider">/</span><span class="brand-light">ARCADE</span>
+      </a>
+      <span class="edition">NO. 01 <span>—</span> THE CLASSICS</span>
+    </header>
+
+    <main id="game">
+      <header class="game-header">
+        <div><p class="eyebrow">ONE MORE LINE.</p><h1>TETRIS<span class="title-dot">.</span></h1></div>
+        <div class="game-actions">
+          <button id="pause" class="button secondary" type="button" disabled><span aria-hidden="true">Ⅱ</span> <span id="pause-label">Pause</span></button>
+          <button id="restart" class="button secondary" type="button"><span aria-hidden="true">↻</span> Restart</button>
+        </div>
+      </header>
+
+      <div class="game-layout">
+        <aside class="score-column" aria-label="Game statistics">
+          <section class="score-card">
+            <h2 class="label">YOUR SCORE</h2>
+            <p id="score" class="score-value">000000</p>
+            <div class="stats-pair">
+              <div><h2 class="label">LEVEL</h2><p id="level" class="stat-value">01</p></div>
+              <div><h2 class="label">LINES</h2><p id="lines" class="stat-value">00</p></div>
+            </div>
+            <div class="level-progress"><div id="progress-fill"></div></div>
+            <p id="level-hint" class="small-copy">10 lines to level 2</p>
+          </section>
+
+          <section id="hold-panel" class="hold-card">
+            <div class="card-heading"><h2 class="label">HOLD</h2><kbd>C</kbd></div>
+            <canvas id="hold" width="140" height="84" role="img" aria-label="Hold is empty"></canvas>
+            <p id="hold-hint" class="small-copy">Save a piece for later</p>
+          </section>
+
+          <div class="scoring-note"><span class="tiny-block" aria-hidden="true"></span><p>Four lines at once.<br><strong>That’s a Tetris.</strong></p></div>
+        </aside>
+
+        <section class="play-column" aria-label="Tetris playfield">
+          <div class="board-heading"><span>10 × 20</span><span id="state-label" class="state-label" data-state="ready"><i aria-hidden="true"></i>READY</span></div>
+          <div class="board-frame">
+            <canvas id="board" width="300" height="600" tabindex="0" role="img" aria-label="Tetris playfield, 10 columns by 20 rows" aria-describedby="keyboard-help"></canvas>
+            <div id="overlay" class="overlay">
+              <div class="overlay-content">
+                <span class="stack-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <p id="overlay-kicker" class="eyebrow">A CLASSIC, REARRANGED.</p>
+                <h2 id="overlay-title">Find your<br>flow.</h2>
+                <p id="overlay-copy">Stack the blocks.<br>Make room for what’s next.</p>
+                <button id="play" class="button primary" type="button">Let’s play <span aria-hidden="true">↗</span></button>
+                <p id="overlay-hint" class="overlay-hint">or press Enter</p>
+              </div>
+            </div>
+          </div>
+          <p id="notice" class="game-notice" role="status" aria-live="polite">Make a little space.</p>
+        </section>
+
+        <aside class="next-column" aria-label="Upcoming pieces and controls">
+          <section class="next-card">
+            <div class="card-heading"><h2 class="label">UP NEXT</h2><span class="queue-count">03</span></div>
+            <canvas id="next" width="140" height="220" role="img" aria-label="Next pieces"></canvas>
+            <p class="small-copy">A little foresight helps.</p>
+          </section>
+          <section class="keyboard-card" id="keyboard-help">
+            <h2 class="label">IN YOUR HANDS</h2>
+            <dl class="key-list">
+              <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Move</dd></div>
+              <div><dt><kbd>↑</kbd> <kbd>X</kbd></dt><dd>Rotate right</dd></div>
+              <div><dt><kbd>Z</kbd></dt><dd>Rotate left</dd></div>
+              <div><dt><kbd>↓</kbd></dt><dd>Soft drop</dd></div>
+              <div><dt><kbd class="wide-key">Space</kbd></dt><dd>Hard drop</dd></div>
+              <div><dt><kbd>C</kbd></dt><dd>Hold</dd></div>
+              <div><dt><kbd>P</kbd> <kbd>Esc</kbd></dt><dd>Pause</dd></div>
+            </dl>
+          </section>
+        </aside>
+      </div>
+
+      <div class="touch-controls" aria-label="Touch game controls">
+        <button type="button" data-action="hold" aria-label="Hold piece">C<span>Hold</span></button>
+        <button type="button" data-action="rotateLeft" aria-label="Rotate counterclockwise">↶<span>Rotate</span></button>
+        <button type="button" data-action="rotateRight" aria-label="Rotate clockwise">↷<span>Rotate</span></button>
+        <button type="button" data-action="hardDrop" aria-label="Hard drop">⤓<span>Drop</span></button>
+        <button type="button" data-action="left" aria-label="Move left">←</button>
+        <button type="button" data-action="softDrop" aria-label="Soft drop">↓</button>
+        <button type="button" data-action="right" aria-label="Move right">→</button>
+      </div>
+
+      <footer class="footer">
+        <span>STACK. CLEAR. REPEAT.</span>
+        <details class="rules">
+          <summary>How scoring works <span aria-hidden="true">+</span></summary>
+          <p>Clear 1 / 2 / 3 / 4 lines for 100 / 300 / 500 / 800 points × your current level. Soft drop earns 1 point per cell; hard drop earns 2. Every 10 lines raises the level and fall speed. Hold once per piece. The outlined piece shows where you’ll land. The game ends if a piece cannot spawn or locks above the playfield.</p>
+        </details>
+      </footer>
+      <noscript><p class="no-script">JavaScript is needed to play. Enable it and reload this page.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>

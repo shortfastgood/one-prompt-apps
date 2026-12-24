@@ -1,12 +1,22 @@
 # Notes and Comments on Generating the Tetris Game
 
+## Codex
+|  | Seq | Model | Publisher | Agent | Engine | Operating System 
+|--|-----|-------|-----------|-------|--------|------------------
+| <span style="color: green;">&#10003;</span> | 1 | GPT 5.3 | OpenAI | Codex | proprietary | proprietary |
+| <span style="color: green;">&#10003;</span> | 2 | GPT 6 Astra Max | OpenAI | Codex | proprietary | proprietary |
+
+1. First reference implementation since february 2026, clean implementation with trivial design
+
+2. Second reference implementation since december 2026, clean implementation with simple nice design.
+
 ## Claude Code
 
 The Claude setup uses an extension of the basic rules of Andrej Karpathy and a front-end skill.
 
 |  | Seq | Model | Publisher | Agent | Engine | Operating System 
 |--|-----|-------|-----------|-------|--------|------------------
-| <span style="color: red;">&#10007;</span> | 1 | quen3.6:35b-a3b-coding-nvfp4 | Alibaba | Claude Code 2.1.153| Ollama 0.30.7 | macOS Tahoe 26.5.1 
+| <span style="color: red;">&#10007;</span>   | 1 | quen3.6:35b-a3b-coding-nvfp4 | Alibaba | Claude Code 2.1.153| Ollama 0.30.7 | macOS Tahoe 26.5.1 
 | <span style="color: green;">&#10003;</span> | 2 | Ornith-1.0-35B-4bit | Ornith | Claude Code 2.1.193 | oMLX 0.4.4 | macOS Tahoe 26.5.2 
 | <span style="color: green;">&#10003;</span> | 3 | Qwen3.8-flash-next:4bit | Alibaba | Claude Code 2.1.281 | slotstream 0.2.24 | macOS Tahoe 26.6.2 |
 
@@ -25,8 +35,8 @@ The Copilot setup uses a trivial set of instructions. The version of GitHub Copi
 |  | Seq | Model | Publisher | Agent | Engine | Operating System 
 |--|-----|-------|-----------|-------|--------|------------------
 | <span style="color: green;">&#10003;</span> | 1 | qwen3-coder:30b | Alibaba | GitHub Copilot | Ollama 0.30.1 | macOS Tahoe 26.5.1 
-| <span style="color: red;">&#10007;</span> | 2 | quen3.5:35b-a3b-coding-nvfp4 | Alibaba | GitHub Copilot | Ollama 0.30.5 | macOS Tahoe 26.5.1
-| <span style="color: green;">&#10003;</span> | 4 | gemma4:31b-nvfp4| Google DeepMind | GitHub Copilot | Ollama 0.30.7 | macOS Tahoe 26.5.1 
+| <span style="color: red;">&#10007;</span>   | 2 | quen3.5:35b-a3b-coding-nvfp4 | Alibaba | GitHub Copilot | Ollama 0.30.5 | macOS Tahoe 26.5.1
+| <span style="color: green;">&#10003;</span> | 3 | gemma4:31b-nvfp4| Google DeepMind | GitHub Copilot | Ollama 0.30.7 | macOS Tahoe 26.5.1 
 
 ### Notes:
 
