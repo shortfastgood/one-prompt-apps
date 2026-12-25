@@ -1,5 +1,8 @@
 # Product Update Log
 
+## 2026-12-25
+* **Policy**: Added a browser-test availability check to the [Pac-Man verification prompt](verification-prompt.md): use Playwright when a binary or resolvable library is present, otherwise do not install it — skip browser checks (including D08) and replace them with headless Node or Bun tests, reporting the skipped checks.
+
 ## 2026-12-18
 * **Repair**: Repointed dead links to the deleted `plan/pacman.verification.plan.md`: the qwen3.8-flash-next-4bit `README.md` (original and bundle copy) and its `verification/PATHS.md` now reference the [Pac-Man verification prompt](verification-prompt.md) through its full GitHub URL, so the references survive standalone delivery of the app version.
 * **Merge**: Added the regeneration policy to [Pac-Man verification prompt](verification-prompt.md): the verification suite must be generated from scratch, never copied from a reference implementation, and a regenerating model may reuse only the reference implementation's layout and structures. The policy came from the qwen3.8-flash-next-4bit plan, which was deleted from `apps/pac-man/qwen3.8-flash-next-4bit/plan/` together with that directory; its target-application-specific function mapping and ordered test plan were not merged because they belong to the deleted per-version suite.

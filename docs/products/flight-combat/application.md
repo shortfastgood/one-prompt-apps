@@ -33,6 +33,10 @@ The game is challenging to play, and I would welcome joystick support, but it pr
 
 This game serves as the reference implementation. Ideally, I would write the reference application myself, but achieving a comparable result would take days rather than minutes. I require the local model to use this implementation as a reference and produce a plan to reimplement it from scratch with variations in colours, scenery and other visual elements. I expect a bug-free implementation and a test suite providing 80% code coverage for each JavaScript module.
 
+## Browser testing
+
+When testing a browser implementation, first check whether Playwright is available on the system: a Playwright binary on `PATH` (for example `playwright` or `playwright-cli`), or a Node or Bun runtime with the Playwright library resolvable. Use Playwright for browser tests when available. If no Playwright is available, do not install it: skip the browser tests, replace them with headless Node or Bun tests, and report the skipped browser checks.
+
 ## Prompt
 
 ### Frontier Model Prompt

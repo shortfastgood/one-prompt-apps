@@ -19,11 +19,11 @@ The Tetris application is an MVP implementation of the classic block-stacking ga
 
 ## Approach
 
-Initially it was used to demonstrate the capabilities of artificial intelligence and was oriented towards frontier models, then became a simple way to catalogue local models, distinguishing between those that were actually usable and those that generated too many errors or took too long. Being a simple game with well-defined moves, it was also fairly easy to replicate. Models are permitted to refer to the reference implementation but must generate the code and tests from scratch using their own abilities. GPT-5.3 Codex served as the first reference implementation from February 2026; GPT-6 Astra Max has served as the reference implementation since December 2026.
+Initially it was used to demonstrate the capabilities of artificial intelligence and was oriented towards frontier models, then became a simple way to catalogue local models, distinguishing between those that were actually usable and those that generated too many errors or took too long. Being a simple game with well-defined moves, it was also fairly easy to replicate. Models are permitted to refer to existing implementations for layout and code organization only, but must generate the code and tests from scratch using their own abilities; copying any existing implementation or its tests is not allowed. GPT-5.3 Codex served as the first reference implementation from February 2026; GPT-6 Astra Max has served as the reference implementation since December 2026.
 
 ### Prompt
 
-The detailed prompt is the [generation](generation-prompt.md) plan, which generates the application for any AI model and allows the reference implementation only as a reference for layout and code organization.
+The detailed prompt is the [generation](generation-prompt.md) plan, which generates the application for any AI model and allows all existing implementations only as references for layout and code organization.
 
 ### Generation History
 

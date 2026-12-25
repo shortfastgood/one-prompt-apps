@@ -21,6 +21,14 @@ Design a small, deterministic, high-value test suite for `apps/pac-man/by-codex-
 3. Cover the logic-path matrix below → map each path ID to a fixture and independent assertion; combine overlapping coverage.
 4. Write the final test-generation prompt → define suite structure, commands, completion criteria, and reporting without redundant checks.
 
+## Browser test availability
+
+Decide the browser-testing tooling before writing tests:
+
+1. Check whether Playwright is available on the system: a Playwright binary on `PATH` (for example `playwright` or `playwright-cli`), or a Node or Bun runtime with the Playwright library resolvable.
+2. If Playwright is available, use it for browser checks such as D08, on top of the deterministic headless tests.
+3. If no Playwright is available, do not install it. Skip the browser checks and replace them with headless Node or Bun tests (mocking browser boundaries such as DOM, Canvas, and RAF), and report the skipped browser checks.
+
 ## Function contracts
 
 Unless stated otherwise, functions read or mutate script-level state. “No return” means `undefined`. Coordinates are integer grid coordinates; normal directions are the canonical arrays in `directions`. Tests should distinguish explicit arguments from these implicit inputs.
@@ -196,7 +204,7 @@ Each test must identify the path IDs it covers, arrange explicit state, execute 
 | D05 | Ghost directions right/left/down/up | Pupil offsets +1/-2 on the relevant axis, 0 on the other; retain floor behavior for negative values. |
 | D06 | Active, terminal with positive lives, zero lives, and negative lives | HUD text/coordinates/font/baseline/alignment correct; no active terminal message; exact win/loss message/color at (300,400). Repeated draw restores left text alignment. |
 | D07 | Overlapping entities and maze cell, ordered ghost list | Draw order matches specification; entities rendered even on walls; no gameplay state changes from draw. |
-| D08 | Load actual HTML in a browser where available | Title, 1200×800 canvas, proportional viewport scaling, black page, initial render and controls work offline; no console errors or external requests. These checks supplement logic coverage. |
+| D08 | Load actual HTML in a browser when the availability check finds Playwright (otherwise skip and report) | Title, 1200×800 canvas, proportional viewport scaling, black page, initial render and controls work offline; no console errors or external requests. These checks supplement logic coverage. |
 | D09 | Execute script startup in harness | Initial reset, then draw, then one RAF request; correct event listeners registered. |
 
 ### Coverage completion and efficient execution
@@ -211,7 +219,7 @@ Each test must identify the path IDs it covers, arrange explicit state, execute 
 
 ## Decisions to collect next
 
-- Test runtime: lightweight Node harness with mocked DOM/Canvas/RAF, real browser automation, or a combination?
+- Test runtime: decided by the availability check above — real browser automation via Playwright when available, otherwise a lightweight Node or Bun harness with mocked DOM/Canvas/RAF.
 - Modification policy: keep the delivered HTML untouched, or allow a small separation of game logic for testing?
 - Coverage scope is now comprehensive logic-path coverage, including drawing branches and browser lifecycle. Runtime and modification policy remain open; the matrix is independent of those choices.
 

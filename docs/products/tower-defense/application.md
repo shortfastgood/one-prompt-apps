@@ -13,6 +13,10 @@ The Tower Defense example is a playable browser-based MVP in which the player pl
 
 "*Build a complete tower defense game with a fixed path where enemies spawn in waves, you earn money per kill, and you lose lives when enemies reach the end. Include at least 3 tower types (different range/damage/attack speed) with upgrades, plus a simple UI to place/sell/upgrade towers and start the next wave; keep the code clean and modular and ship a playable, balanced MVP. Include basic polish: pause/restart + on-screen stats (wave, lives, money).*"
 
+## Browser testing
+
+When testing a browser implementation, first check whether Playwright is available on the system: a Playwright binary on `PATH` (for example `playwright` or `playwright-cli`), or a Node or Bun runtime with the Playwright library resolvable. Use Playwright for browser tests when available. If no Playwright is available, do not install it: skip the browser tests, replace them with headless Node or Bun tests, and report the skipped browser checks.
+
 ## Generation History
 
 This application is presented in three versions: 
