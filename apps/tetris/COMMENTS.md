@@ -29,10 +29,11 @@ The Copilot setup uses a trivial set of instructions. The version of GitHub Copi
 
 |  | Seq | Model | Publisher | Agent | Engine | Operating System 
 |--|-----|-------|-----------|-------|--------|------------------
-| <span style="color: orange;">&#10003;</span> | 1 | qwen3-coder:30b | Alibaba | GitHub Copilot | Ollama 0.30.1 | macOS Tahoe 26.5.1 
-| <span style="color: orange;">&#10003;</span> | 2 | gemma4:31b-nvfp4| Google DeepMind | GitHub Copilot | Ollama 0.30.7 | macOS Tahoe 26.5.1
-| <span style="color: green;">&#10003;</span>  | 3 | qwen4:35b-a3b-nvpf4 | Alibaba | GitHub Copilot | Ollama 0.40.25 | macOS Tahohe 26.7.3
-| <span style="color: red;">&#10007;</span> | 4 | | Ornith-1.05-35B-4bit | Ornith | GitHub Copilot |  Ollama 0.40.25 | macOS Tahohe 26.7.3
+| <span style="color: orange;">&#10003;</span> | 1 | qwen3-coder:30b      | Alibaba | GitHub Copilot | Ollama 0.30.1 | macOS Tahoe 26.5.1 
+| <span style="color: orange;">&#10003;</span> | 2 | gemma4:31b-nvfp4.    | Google DeepMind | GitHub Copilot | Ollama 0.30.7 | macOS Tahoe 26.5.1
+| <span style="color: green;">&#10003;</span>  | 3 | qwen4:35b-a3b-nvpf4  | Alibaba | GitHub Copilot | Ollama 0.40.25 | macOS Tahohe 26.7.3
+| <span style="color: red;">&#10007;</span>    | 4 | ornith-1.5-35B-4bit  | Ornith | GitHub Copilot |  Ollama 0.40.25 | macOS Tahohe 26.7.3
+| <span style="color: green;">&#10003;</span>  | 5 | muse-glimmer-1.5-30b | Meta | GitHub Copilot | Ollama 0.40.26 | macOS Tahohe 26.7.3
 
 ### Notes:
 
@@ -40,3 +41,4 @@ The Copilot setup uses a trivial set of instructions. The version of GitHub Copi
 2. Trivial and incomplete implementation: the position hints are missing. It works but it's a poor implemetantion without test suite.
 3. Clean implementation with trivial design.
 4. Abbandonned after two attemps due to too many elaboration errors: mistyped paths, playwringht not found, ....
+5. Clean implementation with simple nice design. Performance up to 60 tok/sec and an estimated average of 45 tok/sec. The generation use about 25GB memory, testing with browser reach 40 GB.
