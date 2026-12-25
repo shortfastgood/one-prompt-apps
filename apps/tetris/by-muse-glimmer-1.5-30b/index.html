@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="A clean, complete Tetris game in the browser.">
+  <title>Tetris — Glimmer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23facc15' d='M11 1h10v10H11zM0 12h10v10H0zM11 12h10v10H11zM22 12h10v10H22z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="masthead">
+      <p class="eyebrow">GLIMMER ARCADE</p>
+      <h1>Tetris</h1>
+      <p class="tagline">Stack. Clear. Level up.</p>
+      <div class="actions">
+        <button id="pause" type="button" disabled><span id="pause-label">Pause</span></button>
+        <button id="restart" type="button">Restart</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="panel stats" aria-label="Game statistics">
+        <section class="card">
+          <h2>Score</h2>
+          <p id="score" class="value">000000</p>
+          <div class="pair">
+            <div><h2>Level</h2><p id="level" class="value small">01</p></div>
+            <div><h2>Lines</h2><p id="lines" class="value small">00</p></div>
+          </div>
+          <div class="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+          <p id="level-hint" class="hint">10 lines to level 2</p>
+        </section>
+
+        <section id="hold-panel" class="card">
+          <h2>Hold <kbd>C</kbd></h2>
+          <canvas id="hold" role="img" aria-label="Held piece"></canvas>
+          <p id="hold-hint" class="hint">Save a piece for later</p>
+        </section>
+      </aside>
+
+      <section class="board-column" aria-label="Playfield">
+        <p class="board-meta"><span>10 × 20</span> <span id="state-label" data-state="ready">READY</span></p>
+        <div class="board-frame">
+          <canvas id="board" tabindex="0" role="img"
+                  aria-label="Tetris playfield, 10 columns by 20 rows"></canvas>
+          <div id="overlay" class="overlay">
+            <p id="overlay-kicker" class="eyebrow">READY TO PLAY</p>
+            <h2 id="overlay-title">Stack it up.</h2>
+            <p id="overlay-copy">Move, rotate, and drop. Clear lines to level up.</p>
+            <button id="play" type="button">Start game</button>
+          </div>
+        </div>
+        <p id="notice" class="notice" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="panel queue" aria-label="Upcoming pieces and controls">
+        <section class="card">
+          <h2>Next</h2>
+          <canvas id="next" role="img" aria-label="Next pieces"></canvas>
+        </section>
+        <section class="card keys">
+          <h2>Controls</h2>
+          <dl>
+            <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Move</dd></div>
+            <div><dt><kbd>↑</kbd> <kbd>X</kbd></dt><dd>Rotate right</dd></div>
+            <div><dt><kbd>Z</kbd></dt><dd>Rotate left</dd></div>
+            <div><dt><kbd>↓</kbd></dt><dd>Soft drop</dd></div>
+            <div><dt><kbd>Space</kbd></dt><dd>Hard drop</dd></div>
+            <div><dt><kbd>C</kbd></dt><dd>Hold</dd></div>
+            <div><dt><kbd>P</kbd></dt><dd>Pause</dd></div>
+          </dl>
+        </section>
+      </aside>
+    </div>
+
+    <div class="touch-controls" aria-label="Touch game controls">
+      <button type="button" data-action="hold">Hold</button>
+      <button type="button" data-action="rotateLeft" aria-label="Rotate counterclockwise">↶</button>
+      <button type="button" data-action="rotateRight" aria-label="Rotate clockwise">↷</button>
+      <button type="button" data-action="hardDrop">Drop</button>
+      <button type="button" data-action="left" aria-label="Move left">←</button>
+      <button type="button" data-action="softDrop" aria-label="Soft drop">↓</button>
+      <button type="button" data-action="right" aria-label="Move right">→</button>
+    </div>
+
+    <footer>
+      <p>Clear 1 / 2 / 3 / 4 lines for 100 / 300 / 500 / 800 points × level.
+         Soft drop: 1 point per cell. Hard drop: 2 points per cell.
+         Every 10 lines raises the level and the fall speed.
+         The outlined piece shows where you will land.</p>
+    </footer>
+    <noscript><p>JavaScript is needed to play. Enable it and reload this page.</p></noscript>
+  </main>
+</body>
+</html>
