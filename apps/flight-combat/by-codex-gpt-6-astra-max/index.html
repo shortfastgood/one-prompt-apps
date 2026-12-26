@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142a32">
+  <meta name="description" content="White Horizon. A self-contained 3D alpine flight combat game.">
+  <title>White Horizon — Alpine air combat</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Three-dimensional aircraft and alpine combat arena"></canvas>
+  <main id="hangar">
+    <header class="masthead">
+      <a class="wordmark" href="#hangar" aria-label="White Horizon home"><span class="insignia" aria-hidden="true">W</span> WHITE HORIZON<span class="edition">FLIGHT OPERATIONS / 01</span></a>
+      <button id="help-home" class="text-button">FLIGHT MANUAL <span aria-hidden="true">↗</span></button>
+    </header>
+    <section class="hangar-layout" aria-labelledby="title">
+      <div class="hero">
+        <p class="eyebrow"><span class="status-dot"></span> NORTH ATLANTIC COMMAND · 64° N / 018° W</p>
+        <h1 id="title">A sky worth<br><em>fighting for.</em></h1>
+        <p class="hero-copy">Three aircraft. One unforgiving horizon.<br>Choose your wings. Take the fight above the clouds.</p>
+        <div class="preview-caption"><span class="crosshair-mark" aria-hidden="true">+</span><div><span id="preview-name">KESTREL F-12</span><small>LIVE AIRFRAME PREVIEW / ROTATING</small></div><span class="preview-index" id="preview-index">01 / 03</span></div>
+        <div class="mission-strip"><span>THEATER <strong>FROSTLINE ISLANDS</strong></span><span>CONDITIONS <strong>06:40 / CLEAR</strong></span><span>MISSION <strong>AIR SUPERIORITY</strong></span></div>
+      </div>
+      <section class="loadout" aria-labelledby="loadout-title">
+        <div class="section-heading"><span class="eyebrow">01 / SELECT YOUR AIRCRAFT</span><span aria-hidden="true">↗</span></div>
+        <div id="aircraft-options" class="aircraft-options" role="group" aria-label="Select an aircraft"></div>
+        <div class="aircraft-detail">
+          <div class="detail-heading"><div><p class="eyebrow" id="aircraft-role"></p><h2 id="loadout-title"></h2></div><span id="aircraft-designation" class="designation"></span></div>
+          <p id="aircraft-description" class="description"></p>
+          <div id="performance" class="performance" aria-label="Aircraft performance limits"></div>
+        </div>
+        <label class="mode-picker" for="control-mode"><span>FLIGHT CONTROL</span><select id="control-mode"><option value="keyboard">Keyboard + touch</option><option value="mouse">Mouse + keyboard</option></select></label>
+        <button id="launch" class="launch-button"><span>LAUNCH SORTIE</span><span aria-hidden="true">↗</span></button>
+        <p class="launch-note">LOCAL FLIGHT · NO DOWNLOADS · ENDLESS WAVES</p>
+      </section>
+    </section>
+    <footer class="hangar-footer"><span><span class="status-dot"></span> SYSTEMS READY</span><span>THE HIGHER YOU GO, THE MORE YOU SEE.</span><span>WH / 001</span></footer>
+  </main>
+
+  <section id="hud" hidden aria-label="Flight instruments">
+    <div class="flight-header"><div class="flight-brand">W<span>WHITE HORIZON<small id="flight-aircraft"></small></span></div><div class="wave-readout"><small>OPERATION FROSTLINE</small><span>WAVE <b id="wave">01</b> <i>/</i> <b id="enemy-count">3</b> HOSTILES</span></div><button id="pause-button" class="hud-button" aria-label="Pause flight">Ⅱ <span>PAUSE</span></button></div>
+    <div class="heading-tape"><span id="heading-left"></span><span class="heading-center"><small>HDG</small><b id="heading">000</b><i>▼</i></span><span id="heading-right"></span></div>
+    <canvas id="target-overlay" aria-hidden="true"></canvas>
+    <div id="flight-message" class="flight-message" role="status"></div>
+    <div id="flight-warning" class="flight-warning"></div>
+    <div id="radar-panel" class="radar-panel"><div class="radar-heading"><span><span class="status-dot"></span> TACTICAL RADAR</span><span>360° / HDG UP</span></div><canvas id="radar" aria-label="Radar: all enemy bearings, ranges, and relative altitudes"></canvas><div class="radar-footer"><span id="radar-range"></span><span>▲ ABOVE &nbsp; ▼ BELOW &nbsp; = LEVEL</span></div></div>
+    <div class="flight-instruments">
+      <div class="instrument-large"><small>AIRSPEED</small><strong id="speed">000</strong><span>KM/H</span></div>
+      <div class="instrument-large"><small>ALTITUDE</small><strong id="altitude">0000</strong><span>M / ASL</span></div>
+      <div class="instrument-bars"><label>HULL <span id="hull-value"></span><meter id="hull" min="0" max="100" value="100"></meter></label><label>CANNON <span id="heat-value">READY</span><meter id="heat" min="0" max="1" value="0"></meter></label><label>THROTTLE <span id="throttle-value"></span><meter id="throttle" min="0" max="1" value="0.72"></meter></label></div>
+    </div>
+    <div class="flight-key-hints"><span><kbd>W S</kbd> PITCH</span><span><kbd>A D</kbd> BANK</span><span><kbd>Q E</kbd> YAW</span><span><kbd>⇧ CTRL</kbd> THROTTLE</span><span><kbd>SPACE</kbd> FIRE</span></div>
+    <div id="touch-controls"><div id="stick" role="group" aria-label="Touch flight stick"><span id="stick-knob"></span><small>STEER</small></div><div class="touch-throttle"><button id="throttle-up" aria-label="Increase throttle">+</button><button id="throttle-down" aria-label="Decrease throttle">−</button></div><button id="touch-fire">FIRE</button></div>
+    <div id="damage-flash" aria-hidden="true"></div>
+  </section>
+
+  <section id="pause-screen" class="pause-screen" hidden aria-labelledby="pause-title"><div class="pause-card"><p class="eyebrow">FLIGHT ON HOLD</p><h2 id="pause-title">A moment<br>above it all.</h2><p>Your aircraft and the battle are paused.</p><button id="resume" class="launch-button">RESUME FLIGHT <span aria-hidden="true">↗</span></button><button id="help-pause" class="secondary-button">FLIGHT MANUAL</button><button id="return-home" class="text-button">END SORTIE & RETURN TO HANGAR</button></div></section>
+
+  <dialog id="manual" aria-labelledby="manual-title"><div class="manual-heading"><span class="eyebrow">WHITE HORIZON / FIELD NOTES</span><button id="close-manual" class="hud-button" aria-label="Close flight manual">✕</button></div><h2 id="manual-title">Know your aircraft.</h2><p>Bank into a turn, keep your speed up, and lead a moving target. Short cannon bursts keep the weapon cool.</p><dl class="control-list"><div><dt>W / ↑ &nbsp; S / ↓</dt><dd>Pitch down / up</dd></div><div><dt>A / ← &nbsp; D / →</dt><dd>Bank left / right</dd></div><div><dt>Q / E</dt><dd>Yaw left / right</dd></div><div><dt>Shift / Ctrl</dt><dd>Increase / decrease throttle</dd></div><div><dt>Space</dt><dd>Fire cannon</dd></div><div><dt>Esc / P</dt><dd>Pause / resume</dd></div></dl><p><strong>Mouse mode:</strong> move relative to screen center to bank and pitch; click the scene to fire. Keyboard controls still work. On touch screens, use the flight stick, +/− throttle, and FIRE.</p><h3>Keep the whole sky in view.</h3><p>The radar shows every active enemy, even behind you or a mountain. You are in the center; forward is up. Rings show horizontal distance. Contact labels give range and signed relative altitude: ▲ above, ▼ below, = within 60 m. The scale expands automatically. Identifiers match the markers in the sky.</p><h3>Stay in the fight.</h3><p>Destroy every hostile, including incoming reinforcements, to advance. Clearing a wave repairs 25% of your maximum hull and cools the cannon. More numerous, tougher opponents return over the same islands. Below stall speed, the aircraft loses lift. Terrain and aircraft collisions are fatal. After a loss, the disabled aircraft falls to the ground, followed by two seconds of blackout and a return to the hangar.</p></dialog>
+  <div id="blackout" hidden aria-label="Aircraft lost. Returning to hangar."></div>
+  <section id="compatibility" hidden role="alert"><h2>WebGL 2 is unavailable.</h2><p>Open this local page in a browser with WebGL 2 and hardware graphics acceleration enabled.</p><p id="compatibility-detail"></p></section>
+  <noscript>This flight simulator requires JavaScript. Enable it and reload this local page.</noscript>
+</body>
+</html>
