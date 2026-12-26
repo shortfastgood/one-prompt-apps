@@ -41,4 +41,4 @@ The Copilot setup uses a trivial set of instructions. The version of GitHub Copi
 2. Trivial and incomplete implementation: the position hints are missing. It works but it's a poor implemetantion without test suite.
 3. Clean implementation with trivial design.
 4. Abbandonned after two attemps due to too many elaboration errors: mistyped paths, playwringht not found, ....
-5. Clean implementation with simple nice design. Performance up to 60 tok/sec and an estimated average of 45 tok/sec. The generation use about 25GB memory, testing with browser reach 40 GB.
+5. Clean implementation with simple nice design. Performance up to 60 tok/sec and an estimated average of 45 tok/sec. The generation use about 25GB memory, testing with browser reach 40 GB. The run was done with the original prompt enriched with some envronment constraint.
