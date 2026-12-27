@@ -1,10 +1,10 @@
 ---
 type: Prompt Plan
 title: Flight Combat verification prompt
-description: Interactive verification plan that asks for a Flight Combat version, adapts paths and tests to that selection, and targets maximum reachable coverage.
+description: Interactive verification plan that selects a Flight Combat version, generates and syntax-checks tests first, classifies errors, and requires tester review before runtime changes.
 generated:
   by: "human:daniele-denti"
-  at: "2026-12-26T15:09:20.946+01:00"
+  at: "2026-12-26T15:34:42.595+01:00"
 ---
 # Flight Combat verification prompt
 
@@ -124,7 +124,7 @@ For every path ID below:
 
 ## Objective
 
-Create, run, correct, and complete the verification suite for the selected target.
+Generate, syntax-check, review, run, and complete the verification suite for the selected target.
 
 - Verify every documented gameplay and browser requirement for `<target-version>`.
 - Exercise the maximum possible source coverage for every production JavaScript file in `<production-files>`.
@@ -135,6 +135,126 @@ Create, run, correct, and complete the verification suite for the selected targe
 - Do not suppress, exclude, or edit production code only to make coverage appear higher.
 
 A test that executes a line without an independent assertion does not complete that line's verification.
+
+## Mandatory first phases
+
+Follow these phases in order:
+
+### Phase 1: Generate the complete test suite
+
+1. Confirm the selected target, target profile, and module map.
+2. Generate the independent test suite for the selected version.
+3. Generate every test helper, fixture, mock, and support file needed by the suite.
+4. Map each applicable path ID to a test.
+5. Add selected-version path IDs for behavior not covered by the common matrix.
+6. Do not execute the test suite in this phase.
+7. Do not change production runtime code in this phase.
+8. Report the generated files and the path-ID mapping before execution.
+
+The first test run must occur only after Phase 2 succeeds.
+
+### Phase 2: Check test syntax
+
+Check the syntax of every generated test and support file before test execution.
+
+For each generated `.js` and `.mjs` file, use:
+
+```sh
+node --check <test-file>
+```
+
+For each generated `.cjs` file, use:
+
+```sh
+node --check <test-file>
+```
+
+Adapt the file list to `<test-root>`. Check support files and fixtures that contain JavaScript as well as test files.
+
+If a syntax check fails:
+
+1. Record the error in the error register.
+2. Correct the generated test code.
+3. Recheck that file and then recheck the complete suite.
+4. Do not change production runtime code for a test syntax error.
+5. Do not execute the behavioral suite until all generated JavaScript files pass syntax checks.
+
+Phase 2 is complete only when every generated JavaScript test and support file passes `node --check`.
+
+### Phase 3: Execute and collect errors
+
+Run the test suite and record every syntax, load, assertion, timeout, process, browser, and coverage error.
+
+Collect errors as they occur. Do not overwrite or discard the first failure from a run.
+
+Record an error with:
+
+- A unique error ID.
+- The test phase and exact command.
+- The affected test file, helper file, or runtime file.
+- The line and column, when available.
+- The exact error class and message.
+- A concise reproduction command.
+- The selected path ID.
+- The expected result and observed result.
+- The first evidence for a test-code cause.
+- The first evidence for a runtime-code cause.
+- The current classification and review status.
+
+Keep the error register below `<test-root>`. Do not put it in production code.
+
+Continue execution only when the current error does not prevent collection of independent results. If execution cannot continue safely, stop and complete the error classification first.
+
+### Phase 4: Analyze and classify every error
+
+Do not assume that a failed test proves a runtime bug.
+
+For every error, perform a tester review. Use this analysis order:
+
+1. Check the generated test syntax and module syntax.
+2. Check the test loader, import path, file extension, and module model.
+3. Check the mock, fixture, event, time, random value, and browser boundary.
+4. Check the assertion's expected value against the selected README, plan, generation prompt, and independent invariant.
+5. Reproduce the failure with the smallest valid test case.
+6. Inspect the production source location reached by that case.
+7. Compare the reached branch with the selected documented behavior.
+8. Rerun the case after a test-only correction when the review finds a test defect.
+9. Classify the error before any runtime change.
+
+Use exactly one primary classification:
+
+| Classification | Meaning |
+| --- | --- |
+| `TEST_CODE_BUG` | The generated syntax, loader, fixture, mock, assertion, or test flow is wrong. |
+| `RUNTIME_BUG` | The selected application violates documented or independently derived behavior when the test is valid. |
+| `ENVIRONMENT_LIMIT` | The runtime, browser, GPU, package, or host cannot execute a valid check. |
+| `UNRESOLVED` | Evidence is not sufficient to distinguish test and runtime behavior. |
+
+Correct `TEST_CODE_BUG` errors in the generated suite, then rerun the syntax checks and the smallest affected test.
+
+Do not change production runtime code to resolve `UNRESOLVED` or `ENVIRONMENT_LIMIT`.
+
+### Phase 5: Tester review before runtime changes
+
+A runtime-code change is forbidden before the tester completes and records a review for that error.
+
+For every proposed runtime change, the tester review must state:
+
+1. The exact runtime location and execution path.
+2. The selected requirement or independent invariant that fails.
+3. Why the test, fixture, mock, loader, and expected value are correct.
+4. Why the failure cannot be a `TEST_CODE_BUG`.
+5. The smallest proposed runtime correction.
+6. The regression test that proves the correction.
+7. The unrelated behavior that the correction must preserve.
+
+Only after the review changes the classification to `RUNTIME_BUG` may the tester change production runtime code.
+
+Do not make speculative runtime changes. Do not bundle unrelated cleanup into a runtime correction.
+
+If the review cannot establish a `RUNTIME_BUG`, leave runtime code unchanged, set the error to `UNRESOLVED`, and report it.
+
+After an approved runtime change, rerun the syntax checks, the smallest regression test, the full suite, coverage, and browser checks.
 
 ## Required test layout
 
@@ -195,6 +315,8 @@ If the runtime supports different option names, inspect `node --help` and report
 Use the report command to inspect gaps. Use the strict command as the completion gate.
 
 If documented host-unreachable gaps remain, retain the failed strict-gate result and run the report command without excluding any production file.
+
+Do not use a runtime coverage failure to bypass the syntax-first and error-classification phases.
 
 ## Browser-test availability
 
@@ -346,14 +468,18 @@ Use this matrix only when the selected target implements radar or offscreen indi
 1. Confirm the tester's selected `<target-version>`.
 2. Confirm the target profile and module map.
 3. Confirm each applicable path ID maps to actual selected files and tests.
-4. Run the deterministic suite and collect per-file V8 coverage for `<production-files>`.
-5. Inspect every uncovered function, statement, and branch.
-6. Add the smallest meaningful test for each reachable gap.
-7. If a defect prevents an expected result, correct the production defect and retain the assertion.
-8. Rerun the full suite after each correction.
-9. Repeat until every reachable gap is covered.
-10. Run Playwright checks after deterministic coverage passes.
-11. Rerun deterministic coverage after any browser-driven correction.
+4. Complete Phase 1 and record the generated file list.
+5. Complete Phase 2 and record that every generated JavaScript file passes syntax checks.
+6. Run the deterministic suite and collect every Phase 3 error.
+7. Complete the Phase 4 analysis and classification for each error.
+8. Complete the Phase 5 tester review before any proposed production correction.
+9. Collect per-file V8 coverage for `<production-files>`.
+10. Inspect every uncovered function, statement, and branch.
+11. Add the smallest meaningful test for each reachable gap, then rerun syntax checks and the affected test.
+12. Repeat until every reachable gap is covered.
+13. Run Playwright checks after deterministic coverage passes.
+14. Repeat Phase 3 through Phase 5 for each browser error.
+15. Rerun deterministic coverage after any reviewed browser-driven runtime correction.
 
 For compound conditions, make each operand both permit and block the result while preceding operands allow evaluation.
 
@@ -385,13 +511,16 @@ Never report a blanket "coverage not available" if the runtime can produce V8 co
 
 ## Defect correction
 
-- Correct a defect only when a test proves disagreement with the common generation prompt, selected README or plan, selected documented behavior, or an independent invariant.
+- Correct a runtime defect only after the tester review records classification `RUNTIME_BUG`.
+- Correct a test defect without changing production runtime code and record classification `TEST_CODE_BUG`.
+- Correct a runtime defect only when a valid test proves disagreement with the common generation prompt, selected README or plan, selected documented behavior, or an independent invariant.
 - Keep every correction inside `<target-root>`.
 - Keep the change surgical and behavior-preserving for unrelated paths.
 - Add or retain a regression test below `<test-root>`.
-- Rerun the full suite and browser checks after every correction.
+- Rerun syntax checks, the smallest affected test, the full suite, coverage, and browser checks after every reviewed correction.
 - Do not weaken an expected result to match the selected implementation.
 - Do not replace approved behavior with a test-only shortcut.
+- Do not change runtime code while an error remains `UNRESOLVED`, `ENVIRONMENT_LIMIT`, or `TEST_CODE_BUG`.
 
 ## Regeneration policy
 
@@ -405,13 +534,18 @@ Return:
 
 - The selected `<target-version>` and exact `<target-root>`.
 - Confirmation that the prompt and suite ran in a different session with a different model.
+- The Phase 1 generated-file list and path-ID mapping.
+- The Phase 2 syntax-check command, file count, and result.
+- The Phase 3 error register and exact commands used.
+- The Phase 4 classification for every collected error.
+- The Phase 5 tester review for each runtime change, or the reason runtime code stayed unchanged.
 - The selected-target profile and module map.
 - The generated files, confirming that all new tests and helpers are below `<test-root>`.
 - The exact test, coverage, and browser commands used for the selected target.
 - Pass, fail, and skipped totals.
 - Per-file statement, function, and branch coverage for every file in `<production-files>`.
 - A path-ID-to-test mapping that uses selected-target file and function names.
-- A concise list of corrected defects and their regression tests.
+- A concise list of corrected test defects and reviewed runtime defects, with their regression tests.
 - Every nonapplicable path and the selected-target evidence for nonapplicability.
 - Every remaining source gap with selected location, classification, evidence, and reason.
 - Every skipped real-browser check and its reason.
