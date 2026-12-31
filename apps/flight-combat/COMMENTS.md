@@ -7,7 +7,7 @@ Codex is used to generate a good reference application.
 |  | Seq | Model | Publisher | Agent | Engine | Operating System 
 |--|-----|-------|-----------|-------|--------|------------------
 | <span style="color: green;">&#10003;</span> | 1 | GPT-6 Astra (High) | OpenAI | Codex 26.917.62051 | OpenAI | macOS Tahoe 26.6.2 
-| <span style="color: green;">&#10003;</span> | 1 | GPT-6 Astra (hMax) | OpenAI | Codex 26.1218.51550 | OpenAI | macOS Tahoe 26.6.2 
+| <span style="color: green;">&#10003;</span> | 1 | GPT-6 Astra (Max) | OpenAI | Codex 26.1218.51550 | OpenAI | macOS Tahoe 26.6.2 
 
 ### Notes:
 1. **2026-09-28** The prompt, written for a frontier model, produced a bug-free application with very good graphics for a vintage game. The game is playable and isn't too easy or trivial.
