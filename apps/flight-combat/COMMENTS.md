@@ -22,12 +22,15 @@ The Claude setup uses an extension of the basic rules of Andrej Karpathy and a f
 |--|-----|-------|-----------|-------|--------|------------------
 | <span style="color: red;">&#10007;</span> | 1 | Ornith-1.0-35B-4bit | Ornith | Claude Code 2.1.193 | oMLX 0.5.3 | macOS Tahoe 26.5.2 |
 | <span style="color: red;">&#10007;</span> | 2 | Qwen3.8-flash-next:4bit | Alibaba | Claude Code 2.1.283 | slotstream 0.2.24 | macOS Tahoe 26.5.2 |
+| <span style="color: green;">&#10003;</span> | 3 | Qwen4-35B-A3B-4bit | Alibaba | Claude Code 2.1.352 | oMLX 0.8.9 | macOS Tahoe 26.7.3 |
 
 ### Notes:
 
 1. **2026-07-24** The prompt, similar to the one used for the frontier model, produced an application that can be used with a mouse, albeit with a few flaws. The corrections were made with two additional prompts. The result therefore falls within the acceptable tolerance. The game, from the player's point of view, remains boring and hard to use even after the corrections, because the model isn't at the same level as the frontier one. **2026-09-28** This implementation was discarded.
 
 2. **2026-09-28** After four attempts, with the same prompt as before, under different settings, this setup wasn't able to complete the task or produce a playable game. Generating from scratch, even following a good example, is out of range for this setup. The generated code was discarded.
+
+3. **2026-12-29** Using a unified verification prompt the model generates a complete test suite with 80% test coverage. Good output performance with an average of 106 output tokens per second. Clean implementation.
 
 ## GitHub Copilot
 
